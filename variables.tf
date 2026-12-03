@@ -10,6 +10,14 @@ EOT
     name     = string
     scope_id = string
   }))
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.blueprint_definition_lookup : (
+        can(regex("^[A-Za-z0-9-_]{1,48}$", v.name))
+      )
+    ])
+    error_message = "[from validate.DefinitionName: must match ^[A-Za-z0-9-_]{1,48}$]"
+  }
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
