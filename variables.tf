@@ -4,11 +4,17 @@ Map of blueprint_definition_lookup, attributes below
 Required:
     - name
     - scope_id
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name     = string
     scope_id = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
